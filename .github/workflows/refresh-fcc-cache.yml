@@ -23,7 +23,7 @@ jobs:
           for attempt in 1 2; do
             rm -f Current_LMS_Dump.zip
             echo "Downloading FCC LMS archive (attempt $attempt of 2)"
-            if curl --fail --location --retry 10 --retry-all-errors --retry-delay 10 --output Current_LMS_Dump.zip "$FCC_LMS_URL" && unzip -tq Current_LMS_Dump.zip; then
+            if curl --fail --location --retry 10 --retry-all-errors --retry-delay 10 --user-agent "Media Jobs Report FCC Cache/1.0 (+https://www.mediajobsreport.com)" --header "Accept: application/zip, application/octet-stream, */*" --output Current_LMS_Dump.zip "$FCC_LMS_URL" && unzip -tq Current_LMS_Dump.zip; then
               verified=1
               break
             fi
